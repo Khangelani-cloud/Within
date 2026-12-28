@@ -160,4 +160,37 @@ window.onresize=fit
 if(recent.length)next()
 else {bag=deck.map((_,i)=>i);show(0)}
 document.fonts.ready.then(fit)
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')
+
+const installButton = $('#install')
+const standalone = matchMedia('(display-mode: standalone)')
+let installEvent
+if (location.hostname !== 'appassets.androidplatform.net') {
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(() => toast('Offline access unavailable'))
+  }
+  if (/Android/i.test(navigator.userAgent) && !standalone.matches) {
+    installButton.hidden = false
+    window.addEventListener('beforeinstallprompt', event => {
+      event.preventDefault()
+      installEvent = event
+    })
+    window.addEventListener('appinstalled', () => {
+      installButton.hidden = true
+      installEvent = null
+      toast('Within installed')
+    })
+    installButton.onclick = async () => {
+      if (installEvent) {
+        const event = installEvent
+        installEvent = null
+        try {
+          await event.prompt()
+          await event.userChoice
+          return
+        } catch { /* Offer the browser menu when a prompt has expired. */ }
+      }
+      openPanel('Install Within')
+      section.innerHTML = '<p>Open this page in Chrome on Android. Tap the three-dot menu, then <b>Add to Home screen</b> and <b>Install</b>.</p><p>If you see <b>Open in app</b>, Within is already installed.</p>'
+    }
+  }
+}

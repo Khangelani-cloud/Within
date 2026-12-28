@@ -69,3 +69,7 @@ dialog{margin:auto auto 0;width:100%;max-width:100%;border-radius:26px 26px 0 0;
 }
 @media(max-height:740px){header{padding-top:10px;padding-bottom:6px}main{margin-top:9px}.filters{margin-bottom:14px}.stack{height:max(340px,calc(100svh - 248px))}.actions{margin-top:35px}.scenery{background-size:100% 36%,cover}}
 @media(max-width:370px){.filters button{padding:0 8px;font-size:12px}.filters svg:first-child{display:none}}
+#install{margin:14px auto 0;font-size:14px;color:#66564a}
+#install[hidden]{display:none}
+#install svg{width:17px}
+@media(max-height:740px){#install{margin-top:2px}}
