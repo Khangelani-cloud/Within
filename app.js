@@ -66,6 +66,7 @@ function next(){
 function openPanel(label){
   $('h2').textContent=label
   section.replaceChildren()
+  exitWatcher?.destroy()
   modal.showModal()
   modal.scrollTop=0
 }
@@ -194,3 +195,19 @@ if (location.hostname !== 'appassets.androidplatform.net') {
     }
   }
 }
+
+// Android Back and Escape both generate a close request. Let the dialog
+// handle it while open, and never consume the browser's own Back history.
+let exitWatcher
+function watchAppExit() {
+  if (!standalone.matches || !/Android/i.test(navigator.userAgent) ||
+      !window.CloseWatcher || modal.open || window.history.length !== 1) return
+  exitWatcher = new CloseWatcher()
+  exitWatcher.onclose = () => {
+    if (!modal.open && standalone.matches && window.history.length === 1) {
+      window.close()
+    }
+  }
+}
+modal.addEventListener('close', watchAppExit)
+watchAppExit()

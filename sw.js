@@ -1,4 +1,4 @@
-const version='within-v2'
+const version='within-v3'
 self.oninstall=e=>e.waitUntil(caches.open(version).then(c=>c.addAll([
   './','index.html','style.css','app.js','icons.js','questions.js','logo.svg',
   'lake.webp','grain.png','dm-sans.woff2','fraunces.woff2','manifest.webmanifest','192.png','512.png','maskable.png'
